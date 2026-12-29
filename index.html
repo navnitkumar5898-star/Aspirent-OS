@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0b1120">
@@ -2963,12 +2964,12 @@
     #btn-ui-mode { padding: 0 6px !important; }
     @media (max-width: 480px) { select { padding-left: 8px !important; padding-right: 18px !important; font-size: 0.82rem !important; } }
   </style>
-<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icon-192.png"></head>
-<body data-mood="focus" class="ui-simple">
+</head>
+<body>
   <!-- Fixed Top Header -->
   <header id="app-header">
     <div id="brand-box" onclick="openProfileDrawer()" title="Profile &amp; Growth Drawer" aria-label="Open Profile &amp; Growth Drawer">
-      <span class="brand-avatar" id="hdr-avatar" aria-label="ASPIRANT OS"><svg viewBox="0 0 32 32" width="18" height="18" style="display:block;"><ellipse cx="16" cy="16" rx="12" ry="5.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.6" transform="rotate(-24 16 16)"></ellipse><path d="M16 5 L24.5 25 H20.8 L19 20.5 H13 L11.2 25 H7.5 Z M14.3 17 H17.7 L16 12 Z" fill="currentColor"></path></svg><span class="av-dot bk" title="Backup recommended (&gt;7d)"></span></span>
+      <span class="brand-avatar" id="hdr-avatar" aria-label="ASPIRANT OS"><svg viewBox="0 0 32 32" width="20" height="20" style="display:block;"><ellipse cx="16" cy="16" rx="12" ry="5.5" fill="none" stroke="#38bdf8" stroke-width="1.3" opacity="0.65" transform="rotate(-24 16 16)"/><path d="M16 5 L24.5 25 H20.8 L19 20.5 H13 L11.2 25 H7.5 Z M14.3 17 H17.7 L16 12 Z" fill="#e5c17a"/></svg></span>
       <div style="min-width:0; line-height:1.08;">
         <div id="app-title">ASPIRANT OS</div>
         <div id="app-sub">Your Personal AI Learning Universe.</div>
@@ -2977,13 +2978,13 @@
     <div class="cmd-pill-wrap">
       <button id="cmd-pill" onclick="openFormulaSOS()" aria-label="Ask AI or jump anywhere">
         <svg class="svg-ico" style="width:15px;height:15px; flex-shrink:0;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <span class="cmd-txt" data-hi="Khojo" data-dev="खोजें" data-en="Search">Search</span>
+        <span class="cmd-txt" data-hi="Khojo" data-dev="खोजें">Search</span>
       </button>
       <button id="cmd-mic-btn" type="button" onclick="event.stopPropagation(); startCommandVoiceJump();" title="Voice command" aria-label="Voice command">🎙️</button>
     </div>
     <div class="hdr-actions">
       <button class="hdr-btn" id="btn-ui-mode" onclick="toggleUiMode()" title="Switch Simple / Pro Mode">🟢 Simple</button>
-      <button class="hdr-btn" onclick="openMoodStudio()" title="Mood OS Studio" aria-label="Mood OS Studio" data-lp-bound="1">
+      <button class="hdr-btn" onclick="openMoodStudio()" title="Mood OS Studio" aria-label="Mood OS Studio">
         <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
       </button>
       <button class="hdr-btn" onclick="openSettings()" title="Settings &amp; Multi-AI Hub" aria-label="Settings">
@@ -2999,24 +3000,24 @@
     <section id="view-home" class="view active">
       <!-- Slim Top Status Bar -->
       <div class="status-strip">
-        <button class="pill" id="home-countdown" onclick="editJeeDate()">⏳ 23d to JEE Main</button>
-        <span class="pill" id="home-elo" onclick="openMasteryHub()" style="cursor:pointer; color:var(--success);" data-od-val="1000">1000 • MOD</span>
+        <button class="pill" id="home-countdown" onclick="editJeeDate()">⏳ JEE Main</button>
+        <span class="pill" id="home-elo" onclick="openMasteryHub()" style="cursor:pointer; color:var(--success);">ELO 1000</span>
         <span class="pill" id="home-streak" style="color:var(--gold); cursor:pointer;" onclick="openProfileDrawer()">🔥 1d • 1x</span>
-        <span class="pill" id="home-coins" onclick="openCoinStore()" style="cursor:pointer;" data-od-val="250">🪙 250 • Lv 1</span>
+        <span class="pill" id="home-coins" onclick="openCoinStore()" style="cursor:pointer;">🪙 250 • Lv 1</span>
         <span class="pill" id="home-mode-pill">Normal</span>
       </div>
 
       <!-- Dynamic Next Best Action Hero Card (1 primary CTA) -->
       <div class="nba-hero" id="home-nba-card">
         <div class="between" style="margin-bottom:4px;">
-          <span class="nba-tag" id="nba-tag">🔥 2-MIN IGNITION</span>
-          <span class="pill" id="home-batch-pill" style="font-size:0.75rem; cursor:pointer;" onclick="editUserProfile()">Class 11 • IIT-JEE 2028</span>
+          <span class="nba-tag" id="nba-tag">⚡ NEXT BEST ACTION</span>
+          <span class="pill" id="home-batch-pill" style="font-size:0.75rem; cursor:pointer;" onclick="editUserProfile()">Class 11</span>
         </div>
-        <h2 style="font-size:1.12rem; margin-bottom:2px; cursor:pointer;" id="home-greeting" onclick="editUserProfile()">Namaste Aspirant 👋</h2>
-        <div class="muted" id="nba-sub" style="margin-bottom:10px; font-size:0.8rem;">Kill procrastination: crack 3 Easy-Kill questions right now to ignite momentum!</div>
-        <button class="btn-primary" id="nba-cta" style="width:100%;" onclick="openDailyChallenge()">⚡ Start 2-Min Ignition (3 Easy Qs)</button>
+        <h2 style="font-size:1.12rem; margin-bottom:2px; cursor:pointer;" id="home-greeting" onclick="editUserProfile()">Namaste Aspirant</h2>
+        <div class="muted" id="nba-sub" style="margin-bottom:10px; font-size:0.8rem;">Start your daily 3-question PCM sprint to boost streak &amp; ELO.</div>
+        <button class="btn-primary" id="nba-cta" style="width:100%;" onclick="openDailyChallenge()">▶ Start Daily PCM Challenge</button>
       </div>
-      <div id="home-smart-strip" class="" style="display: none;"></div>
+      <div id="home-smart-strip"></div>
 
       <!-- Brain-Battery Energy Switcher -->
       <div class="battery-row" id="brain-battery-row">
@@ -3034,10 +3035,10 @@
 
       <div class="card" style="padding:12px;">
         <div class="between" style="margin-bottom:6px;">
-          <strong style="font-size:0.86rem;" data-hi="Aaj ki Progress" data-dev="आज की प्रगति" data-en="Today's Progress">Today's Progress</strong>
+          <strong style="font-size:0.86rem;" data-hi="Aaj ki Progress" data-dev="आज की प्रगति">Today's Progress</strong>
           <div class="row" style="gap:4px; flex-wrap:nowrap;">
             <button type="button" class="btn-sm btn-ghost" style="min-height:26px; padding:1px 7px; font-size:0.75rem;" onclick="editDailyGoal()" title="Set daily MCQ goal">🎯 Goal</button>
-            <span class="pill" id="home-air" onclick="openMasteryHub()" style="cursor:pointer; color:var(--primary); font-size:0.75rem;" title="Measured mastery &amp; accuracy readiness (no fake rank predictions)">Readiness 10%</span>
+            <span class="pill" id="home-air" onclick="openMasteryHub()" style="cursor:pointer; color:var(--primary); font-size:0.75rem;" title="Measured mastery & accuracy readiness (no fake rank predictions)">Readiness --%</span>
           </div>
         </div>
         <div class="ring-row" style="margin-top:4px;">
@@ -3045,7 +3046,7 @@
             <div class="ring-wrap">
               <svg class="ring-svg" viewBox="0 0 60 60">
                 <circle class="ring-bg" cx="30" cy="30" r="24"></circle>
-                <circle class="ring-fg" id="ring-mcq" cx="30" cy="30" r="24" stroke="#fbbf24" stroke-dasharray="150.8" stroke-dashoffset="150.8" style="stroke-dashoffset: 150.8;"></circle>
+                <circle class="ring-fg" id="ring-mcq" cx="30" cy="30" r="24" stroke="#fbbf24" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
               </svg>
               <span class="ring-txt" id="ring-mcq-txt">0/15</span>
             </div>
@@ -3055,7 +3056,7 @@
             <div class="ring-wrap">
               <svg class="ring-svg" viewBox="0 0 60 60">
                 <circle class="ring-bg" cx="30" cy="30" r="24"></circle>
-                <circle class="ring-fg" id="ring-xp" cx="30" cy="30" r="24" stroke="#38bdf8" stroke-dasharray="150.8" stroke-dashoffset="150.8" style="stroke-dashoffset: 101;"></circle>
+                <circle class="ring-fg" id="ring-xp" cx="30" cy="30" r="24" stroke="#38bdf8" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
               </svg>
               <span class="ring-txt" id="ring-xp-txt">Lv 1</span>
             </div>
@@ -3065,7 +3066,7 @@
             <div class="ring-wrap">
               <svg class="ring-svg" viewBox="0 0 60 60">
                 <circle class="ring-bg" cx="30" cy="30" r="24"></circle>
-                <circle class="ring-fg" id="ring-rev" cx="30" cy="30" r="24" stroke="#34d399" stroke-dasharray="150.8" stroke-dashoffset="0" style="stroke-dashoffset: 0;"></circle>
+                <circle class="ring-fg" id="ring-rev" cx="30" cy="30" r="24" stroke="#34d399" stroke-dasharray="150.8" stroke-dashoffset="0"></circle>
               </svg>
               <span class="ring-txt" id="ring-rev-txt">100%</span>
             </div>
@@ -3079,24 +3080,25 @@
       <!-- Clean 4-Tile Quick Launcher -->
       <div class="card" style="padding:12px;">
         <div class="between" style="margin-bottom:8px;">
-          <strong style="font-size:0.86rem;" data-hi="Quick Launcher" data-dev="त्वरित लॉन्च" data-en="Quick Launcher">Quick Launcher</strong>
+          <strong style="font-size:0.86rem;" data-hi="Quick Launcher" data-dev="त्वरित लॉन्च">Quick Launcher</strong>
           <div class="row" style="gap:4px;">
             <button id="home-pin-btn" class="btn-sm btn-ghost" onclick="openCustomizeQuick4()" title="Customize Quick 4">✏️ Pin</button>
-            <button class="btn-sm btn-ghost" onclick="openProfileDrawer()" data-hi="Aur Tools →" data-dev="और टूल्स →" data-en="More →">More →</button>
+            <button class="btn-sm btn-ghost" onclick="openProfileDrawer()" data-hi="Aur Tools →" data-dev="और टूल्स →">More →</button>
           </div>
         </div>
         <div class="quick-4" id="home-quick-4">
-          <button onclick="openGoalSheet('study')"><span>📖</span><span>Study &amp; Notes</span></button>
-          <button onclick="openGoalSheet('book')"><span>📝</span><span>Book / DPP</span></button>
-          <button onclick="openGoalSheet('doubt')"><span>📷</span><span>Ask Doubt</span></button>
-          <button onclick="openGoalSheet('chill')"><span>☕</span><span>Break &amp; Chill</span></button></div>
+          <button onclick="openDigitalOMR()"><span>📝</span><span>Digital OMR</span></button>
+          <button onclick="openDeskClock()"><span>🕐</span><span>Desk Clock</span></button>
+          <button onclick="labShowGrid=false; switchView('lab'); switchLabTab('doubt');"><span>📷</span><span>Doubt Cam</span></button>
+          <button onclick="openTeacherReportCard()"><span>📊</span><span>Reports</span></button>
+        </div>
       </div>
 
       <!-- Auto 1-3-7-21 Spaced Revision Queue (clean empty shell, populated by JS) -->
-      <div class="card rev-empty" id="card-revisions">
+      <div class="card" id="card-revisions">
         <div class="between" style="margin-bottom:6px;">
           <strong>🗓️ FSRS Revision Radar</strong>
-          <div class="row" style="gap:4px;"><span class="pill" id="rev-count-pill">Up Next: 9</span><button class="btn-sm" style="min-height:28px; padding:2px 7px; font-size:0.75rem;" onclick="exportCalendarICS()" title="Export to Phone Calendar">📆 .ics</button></div>
+          <div class="row" style="gap:4px;"><span class="pill" id="rev-count-pill"></span><button class="btn-sm" style="min-height:28px; padding:2px 7px; font-size:0.75rem;" onclick="exportCalendarICS()" title="Export to Phone Calendar">📆 .ics</button></div>
         </div>
         <div id="rev-due-list"></div>
       </div>
@@ -3108,7 +3110,7 @@
             <strong style="font-size:0.86rem;">⚡ Daily JEE PCM Challenge</strong>
             <div class="muted" id="dc-sub" style="font-size:0.75rem;">1 Physics + 1 Chem + 1 Maths • +80 XP &amp; +50🪙</div>
           </div>
-          <button id="dc-btn" class="btn-sm btn-primary" style="flex-shrink:0;" onclick="openDailyChallenge()">▶ Start</button>
+          <button id="dc-btn" class="btn-sm" style="flex-shrink:0;" onclick="openDailyChallenge()">▶ Start</button>
         </div>
       </div>
 
@@ -3120,7 +3122,7 @@
           <div class="row" style="gap:4px;">
             <button class="btn-sm" style="min-height:28px; padding:2px 8px;" onclick="openAanyaIntake()">📥 Dump</button>
             <button class="btn-sm btn-primary" style="min-height:28px; padding:2px 8px;" onclick="openClassOS()">🏫 Class OS</button>
-            <span class="pill" id="hw-date-pill">29 Dec</span>
+            <span class="pill" id="hw-date-pill"></span>
           </div>
         </div>
         <div id="home-class-os-strip" class="cos-home-strip" style="display:none;"></div>
@@ -3136,10 +3138,10 @@
     <!-- 2. STUDY HUB -->
     <section id="view-study" class="view">
       <div class="pillar-seg" id="study-pillar-bar">
-        <button class="active" data-pillar="syllabus" onclick="switchStudyPillar('syllabus', this)" data-hi="Syllabus" data-dev="सिलेबस" data-en="📚 Syllabus">📚 Syllabus</button>
-        <button data-pillar="pyq" onclick="switchStudyPillar('pyq', this)" data-hi="PYQ Vault" data-dev="PYQ वॉल्ट" data-en="🏆 PYQ Vault">🏆 PYQ Vault</button>
-        <button data-pillar="recall" onclick="switchStudyPillar('recall', this)" data-hi="Recall" data-dev="रिकॉल" data-en="🧠 Recall">🧠 Recall</button>
-        <button data-pillar="exampack" onclick="switchStudyPillar('exampack', this)" data-hi="Exam Pack" data-dev="एग्ज़ाम पैक" data-en="📄 Exam Pack">📄 Exam Pack</button>
+        <button class="active" data-pillar="syllabus" onclick="switchStudyPillar('syllabus', this)" data-hi="Syllabus" data-dev="सिलेबस">📚 Syllabus</button>
+        <button data-pillar="pyq" onclick="switchStudyPillar('pyq', this)" data-hi="PYQ Vault" data-dev="PYQ वॉल्ट">🏆 PYQ Vault</button>
+        <button data-pillar="recall" onclick="switchStudyPillar('recall', this)" data-hi="Recall" data-dev="रिकॉल">🧠 Recall</button>
+        <button data-pillar="exampack" onclick="switchStudyPillar('exampack', this)" data-hi="Exam Pack" data-dev="एग्ज़ाम पैक">📄 Exam Pack</button>
       </div>
       <div id="study-subbar"></div>
       <div id="study-body"></div>
@@ -3182,7 +3184,7 @@
 
       <div id="chat-photo-strip" style="display:none; padding:5px 8px; margin-bottom:4px; border-radius:12px; border:1px solid var(--border); background:rgb(var(--surface-rgb)); align-items:center; justify-content:space-between; gap:8px;">
         <div class="row" style="gap:8px; flex-wrap:nowrap;">
-          <img id="chat-photo-thumb" src="" alt="Attached photo" style="width:40px; height:40px; object-fit:cover; border-radius:8px; border:1px solid var(--border);">
+          <img id="chat-photo-thumb" src="" alt="Attached photo" style="width:40px; height:40px; object-fit:cover; border-radius:8px; border:1px solid var(--border);" />
           <span class="muted" style="font-size:0.75rem;">Photo attached — type your question &amp; Send</span>
         </div>
         <button type="button" class="btn-sm btn-danger" style="min-height:28px; padding:2px 8px;" onclick="clearChatPhoto()">✕ Remove</button>
@@ -3193,7 +3195,7 @@
         <input type="file" id="chat-gal-inp" accept="image/*" style="display:none;" onchange="attachChatPhotoFile(event)">
         <button class="hdr-btn" onclick="openAanyaIntake()" title="Rough Dump: Timetable / Test / DPP / Missed Class">📥</button>
         <button class="hdr-btn" id="chat-mic-btn" onclick="startQuickChatVoiceInput()" title="Quick Voice Input">🎙️</button>
-        <textarea id="chat-input" rows="1" placeholder="Text Aanya — doubt, plan, rant, anything..." oninput="this.style.height='auto'; this.style.height=Math.min(112,this.scrollHeight)+'px';" onkeydown="if(event.key==='Enter' &amp;&amp; !event.shiftKey){event.preventDefault(); sendChatMessage(); this.style.height='44px';}" data-draft-bound="1"></textarea>
+        <textarea id="chat-input" rows="1" placeholder="Text Aanya — doubt, plan, rant, anything..." oninput="this.style.height='auto'; this.style.height=Math.min(112,this.scrollHeight)+'px';" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendChatMessage(); this.style.height='44px';}"></textarea>
         <button id="chat-stop-btn" class="btn-danger btn-sm" style="display:none; flex-shrink:0; min-height:44px;" onclick="stopAIStream()">⏹ Stop</button>
         <button id="chat-send-btn" class="btn-primary" style="flex-shrink:0; padding:0 16px;" onclick="sendChatMessage()">Send</button>
       </div>
@@ -3294,7 +3296,7 @@
 
   <!-- Fixed Bottom Navigation (Crisp Inline SVG Icons) -->
   <nav id="bottom-nav">
-    <span class="nav-glide-pill" id="nav-glide-pill" aria-hidden="true" style="width: 48px; height: 52px; left: 0px; top: 5px; transform: translate3d(5px, 0px, 0px);"></span>
+    <span class="nav-glide-pill" id="nav-glide-pill" aria-hidden="true"></span>
     <button class="nav-btn active" data-view="home" onclick="switchView('home')">
       <svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
       <span>Home</span>
@@ -3307,11 +3309,11 @@
       <svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
       <span>Aanya</span>
     </button>
-    <button class="nav-btn" data-view="arena" onclick="switchView('arena')" data-lp-bound="1">
+    <button class="nav-btn" data-view="arena" onclick="switchView('arena')">
       <svg class="svg-ico" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
       <span>Exams</span>
     </button>
-    <button class="nav-btn" data-view="lab" onclick="switchView('lab')" data-lp-bound="1">
+    <button class="nav-btn" data-view="lab" onclick="switchView('lab')">
       <svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 3h6"></path><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"></path><path d="M8.5 14h7"></path></svg>
       <span>Labs</span>
     </button>
@@ -3322,7 +3324,7 @@
   </nav>
 
   <!-- Toast -->
-  <div id="toast" class=""></div>
+  <div id="toast"></div>
 
   <!-- =====================================================================
        MODALS
@@ -3342,7 +3344,7 @@
   <div id="modal-sos" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-sos')">
     <div class="modal-sheet" style="min-height:55vh;">
       <div class="modal-head">
-        <h3 data-hi="⚡ Command Pill &amp; Formula SOS" data-dev="⚡ कमांड पिल और फ़ॉर्मूला SOS" data-en="⚡ Command &amp; Formula SOS">⚡ Command &amp; Formula SOS</h3>
+        <h3 data-hi="⚡ Command Pill &amp; Formula SOS" data-dev="⚡ कमांड पिल और फ़ॉर्मूला SOS">⚡ Command &amp; Formula SOS</h3>
         <button class="btn-sm" onclick="closeModal('modal-sos')">✕</button>
       </div>
       <div class="row" style="flex-wrap:nowrap; margin-bottom:10px;">
@@ -3360,7 +3362,7 @@
         <h3>🎨 Mood OS Studio</h3>
         <button class="btn-sm" onclick="closeModal('modal-mood')">✕</button>
       </div>
-      <div class="grid-3" id="mood-preset-grid" style="margin-bottom:12px;"><button class="btn-primary" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('focus')">🌊 Focus</button><button class="" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('beast')">🔥 Beast</button><button class="" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('zen')">🌿 Zen</button><button class="" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('cozy')">☕ Cozy</button><button class="" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('neon')">⚡ Neon</button><button class="" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('paper')">📄 Paper</button><button class="" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('obsidian')">🖤 Obsidian</button><button class="" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('midnight')">🌌 Midnight</button><button class="" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('ivory')">📜 Ivory</button></div>
+      <div class="grid-3" id="mood-preset-grid" style="margin-bottom:12px;"><button class="btn-primary" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('focus')">🌊 Focus</button><button class="" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('beast')">🔥 Beast</button><button class="" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('zen')">🌿 Zen</button><button class="" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('cozy')">☕ Cozy</button><button class="" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('neon')">⚡ Neon</button><button class="" style="font-size:0.78rem;padding:8px 4px;" onclick="applyMoodPreset('paper')">📄 Paper</button></div>
       <div class="card">
         <div class="grid-2" style="margin-bottom:8px;">
           <label class="muted">Primary Color <input type="color" id="m-primary" oninput="updateCustomTheme()" style="width:100%;height:38px;border:none;background:none;"></label>
@@ -3400,7 +3402,7 @@
   <div id="modal-settings" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-settings')">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3 data-dev-tap-bound="1" style="cursor: pointer; user-select: none;">⚙️ Settings &amp; Multi-AI Hub</h3>
+        <h3>⚙️ Settings &amp; Multi-AI Hub</h3>
         <button class="btn-sm" onclick="closeModal('modal-settings')">✕</button>
       </div>
 
@@ -3429,48 +3431,18 @@
           <button class="btn-sm btn-primary" onclick="testAllAPIs()">🔍 Test All</button>
         </div>
         <div id="api-config-list"></div>
-        <div id="ai-hub-telemetry" style="margin-top:8px;"><div class="ai-tel-grid">
-        <div class="ai-tel-box"><div class="k">Cache Hit Rate</div><div class="v">0% (0/0)</div></div>
-        <div class="ai-tel-box"><div class="k">Avg Latency</div><div class="v">—</div></div>
-        <div class="ai-tel-box"><div class="k">Failovers / Repairs</div><div class="v">0 / 0</div></div>
-        <div class="ai-tel-box"><div class="k">Feedback (👍 / 👎)</div><div class="v">0 / 0</div></div>
-      </div><div class="muted" style="font-size:0.75rem; margin-top:5px;">Fastest route: <strong>on-device</strong></div></div>
-        <div id="delta-ai-usage-slot"><div class="between" style="font-size:0.75rem; padding:6px 0; border-top:1px solid var(--border); margin-top:6px;">
-          <span class="muted">AI Gateway: <strong class="mono">0</strong> calls • <strong class="mono">~0</strong> est. tok • <strong class="mono">0</strong> timeouts</span>
-          <span class="pill" style="font-size:0.75rem; color:var(--muted);">Proxy: Not Connected</span>
-        </div></div>
+        <div id="ai-hub-telemetry" style="margin-top:8px;"></div>
+        <div id="delta-ai-usage-slot"></div>
         <div class="card" style="padding:10px; margin-top:8px;">
           <strong style="font-size:0.82rem;">🔐 Production Backend Proxy (Optional)</strong>
           <div class="muted" style="font-size:0.75rem; margin:3px 0 6px;">Route AI requests through your own HTTPS server proxy so no private API keys live in the browser.</div>
-          <input id="set-ai-proxy-url" type="url" placeholder="https://your-proxy.example.com/api/ai" onchange="state.aiProxyUrl=this.value.trim(); saveState(); showToast(this.value.trim()?'Proxy URL saved':'Using direct browser keys');">
+          <input id="set-ai-proxy-url" type="url" placeholder="https://your-proxy.example.com/api/ai" onchange="state.aiProxyUrl=this.value.trim(); saveState(); showToast(this.value.trim()?'Proxy URL saved':'Using direct browser keys');" />
           <div class="grid-2" style="margin-top:6px;">
             <button class="btn-sm" onclick="QuestionEngineV10.openQuarantineModal()">🛡️ Quarantine Queue</button>
             <button class="btn-sm" onclick="restorePreImportRollback()">↩ Undo Backup Import</button>
           </div>
         </div>
-        <div id="wpyq-settings-slot"><div class="card" style="padding:10px; margin-top:8px;">
-          <div class="between" style="margin-bottom:6px;">
-            <strong style="font-size:0.82rem;">🌐 Live Web PYQ Engine</strong>
-            <span class="pill" style="font-size:0.75rem;">0/12 today • 0 cached</span>
-          </div>
-          <label class="row" style="font-size:0.78rem; gap:6px; margin-bottom:5px; cursor:pointer;">
-            <input type="checkbox" checked="" style="width:auto; min-height:auto;" onchange="LiveWebPYQEngine.getCfg().autoOn=this.checked; saveState();">
-            Auto-fetch when a chapter/filter has &lt; 5 PYQs
-          </label>
-          <label class="row" style="font-size:0.78rem; gap:6px; margin-bottom:6px; cursor:pointer;">
-            <input type="checkbox" checked="" style="width:auto; min-height:auto;" onchange="LiveWebPYQEngine.getCfg().verifyAns=this.checked; saveState();">
-            Cross-verify answers (blind solve when ≥2 keys)
-          </label>
-          <div class="grid-2" style="gap:6px; margin-bottom:6px;">
-            <label class="muted" style="font-size:0.75rem;">Years
-              <input type="text" value="2020-2026" oninput="LiveWebPYQEngine.getCfg().yearRange=this.value.trim()||'2020-2026'; saveState();" style="padding:4px 8px; font-size:0.78rem;">
-            </label>
-            <label class="muted" style="font-size:0.75rem;">Daily Cap
-              <input type="number" min="1" max="50" value="12" oninput="LiveWebPYQEngine.getCfg().dailyCap=Math.max(1,Math.min(50,Number(this.value)||12)); saveState();" style="padding:4px 8px; font-size:0.78rem;">
-            </label>
-          </div>
-          <button type="button" class="btn-sm btn-danger" style="width:100%;" onclick="LiveWebPYQEngine.clearCache()">Clear Web PYQ Cache</button>
-        </div></div>
+        <div id="wpyq-settings-slot"></div>
         <div class="grid-2" style="margin-top:6px;">
           <label class="muted">Study Mode AI
             <select id="sel-ai-study" onchange="saveAISelectors()">
@@ -3505,7 +3477,7 @@
               <option value="hi">Hindi</option>
             </select>
           </label>
-          <label class="muted">Sound Volume (<span id="set-vol-v">60</span>%)
+          <label class="muted">Sound Volume (<span id="set-vol-v">86</span>%)
             <input type="range" id="set-vol" min="0" max="100" oninput="state.volume=this.value/100; document.getElementById('set-vol-v').textContent=this.value; saveState();">
           </label>
         </div>
@@ -3557,11 +3529,11 @@
       <div class="card" id="settings-storage-card">
         <div class="between" style="margin-bottom:6px;">
           <strong>🗄️ Storage Health &amp; Sync Code</strong>
-          <span class="pill" id="idb-status-pill">🟢 IndexedDB Ready</span>
+          <span class="pill" id="idb-status-pill">Checking...</span>
         </div>
-        <div class="muted" style="font-size:0.75rem;" id="storage-health-txt">localStorage: 89.4 KB / 5120 KB (1.7%) • AI Queue: 0 buffered</div>
-        <div class="meter-track"><div class="meter-fill" id="storage-meter-fill" style="width: 2%;"></div></div>
-        <div class="muted" id="backup-remind-txt" style="font-size:0.75rem; margin-bottom:8px;">⚠️ Backup recommended: last backup over 7 days ago.</div>
+        <div class="muted" style="font-size:0.75rem;" id="storage-health-txt">Calculating local storage usage...</div>
+        <div class="meter-track"><div class="meter-fill" id="storage-meter-fill" style="width:0%;"></div></div>
+        <div class="muted" id="backup-remind-txt" style="font-size:0.75rem; margin-bottom:8px;"></div>
         <div class="grid-2">
           <button class="btn-sm" onclick="exportCompressedSyncCode()">🔗 Export Sync Code</button>
           <button class="btn-sm" onclick="openImportSyncModal()">📥 Import Sync Code</button>
@@ -3571,7 +3543,7 @@
 
       <div class="card">
         <strong style="display:block; margin-bottom:8px;">📲 Install, Backup &amp; Export</strong>
-        <div id="dev-pin-box" style="display: none; padding: 10px; border-radius: 12px; background: rgba(2, 6, 23, 0.55); border: 1px solid var(--primary); margin-bottom: 8px;">
+        <div id="dev-pin-box" style="display:none; padding:10px; border-radius:12px; background:rgba(2,6,23,0.55); border:1px solid var(--primary); margin-bottom:8px;">
           <div class="between" style="margin-bottom:6px;">
             <strong style="font-size:0.8rem; color:var(--primary);">🔐 Developer Unlock</strong>
             <button class="btn-sm" style="min-height:28px; padding:2px 8px;" onclick="document.getElementById('dev-pin-box').style.display='none';">✕</button>
@@ -3581,7 +3553,7 @@
             <button class="btn-primary btn-sm" style="flex-shrink:0;" onclick="unlockDevTools()">🔓 Unlock</button>
           </div>
         </div>
-        <div id="dev-export-tools" class="grid-2" style="display: none; margin-bottom: 8px;">
+        <div id="dev-export-tools" class="grid-2" style="display:none; margin-bottom:8px;">
           <button class="btn-primary" onclick="exportAndroidAppPack()" style="grid-column:span 2;">📦 Download Android App Pack (.zip)</button>
           <button onclick="downloadAppHTML()">📲 Download index.html</button>
           <button onclick="copyAppHTML()">📋 Copy Code</button>
@@ -3599,7 +3571,10 @@
         <input type="file" id="import-json-inp" accept=".json" style="display:none;" onchange="importBackupJSON(event)">
         <div class="card" style="padding:10px; margin-top:10px; background:rgba(0,0,0,0.18);">
           <strong style="display:block; font-size:0.82rem; margin-bottom:4px;">🛡️ Security &amp; Privacy Center</strong>
-          <div id="delta-privacy-stats" class="muted" style="font-size:0.75rem; line-height:1.5; margin-bottom:6px;">API keys excluded from exports: <strong>Active</strong><br>Custom AI Sim Sandbox: <strong>allow-scripts only</strong> (no allow-same-origin)<br>Storage used: <strong class="mono">0.19 MB</strong> / 10240 MB</div>
+          <div id="delta-privacy-stats" class="muted" style="font-size:0.75rem; line-height:1.5; margin-bottom:6px;">
+            API keys excluded from exports: <strong>Active</strong><br>
+            Custom AI Sim Sandbox: <strong>allow-scripts only</strong> (no allow-same-origin)
+          </div>
           <div class="grid-3" style="gap:5px;">
             <button class="btn-sm" onclick="clearAanyaChat()">🧹 Chat</button>
             <button class="btn-sm" onclick="AutoAIEngine.clearQueue()">🗑️ AI Queue</button>
@@ -3741,7 +3716,7 @@
           <canvas id="mx-transform-canvas"></canvas>
           <span class="lab-hud-badge" id="mx-area-badge">Area Scale = |det|</span>
         </div>
-        <div class="muted" style="font-size:0.75rem;">Green = <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>i</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{i}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.923em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.923em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">i</span></span><span style="top:-3.2285em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">^</span></span></span></span></span></span></span></span></span></span></span>, Rose = <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>j</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{j}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1174em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.923em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span></span><span style="top:-3.2285em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span></span>, Gold area = <span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|\det(A)|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">det</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mord">∣</span></span></span></span></span>.</div>
+        <div class="muted" style="font-size:0.75rem;">Green = $\hat{i}$, Rose = $\hat{j}$, Gold area = $|\det(A)|$.</div>
       </div>
     </div>
   </div>
@@ -3858,7 +3833,7 @@
   <div id="modal-onboarding" class="modal-backdrop">
     <div class="modal-sheet" style="max-width:440px;">
       <div class="modal-head">
-        <h3><svg viewBox="0 0 32 32" width="22" height="22" style="vertical-align:-4px; margin-right:6px;"><ellipse cx="16" cy="16" rx="12" ry="5.5" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.7" transform="rotate(-24 16 16)"></ellipse><path d="M16 5 L24.5 25 H20.8 L19 20.5 H13 L11.2 25 H7.5 Z M14.3 17 H17.7 L16 12 Z" fill="#e5c17a"></path></svg>Welcome to ASPIRANT OS</h3><div class="muted" style="font-size:0.78rem; margin-top:-4px; margin-bottom:6px;">Your Personal AI Learning Universe.</div>
+        <h3><svg viewBox="0 0 32 32" width="22" height="22" style="vertical-align:-4px; margin-right:6px;"><ellipse cx="16" cy="16" rx="12" ry="5.5" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.7" transform="rotate(-24 16 16)"/><path d="M16 5 L24.5 25 H20.8 L19 20.5 H13 L11.2 25 H7.5 Z M14.3 17 H17.7 L16 12 Z" fill="#e5c17a"/></svg>Welcome to ASPIRANT OS</h3><div class="muted" style="font-size:0.78rem; margin-top:-4px; margin-bottom:6px;">Your Personal AI Learning Universe.</div>
         <button class="btn-sm" onclick="finishOnboarding(true)">Skip</button>
       </div>
       <p class="muted" style="margin-bottom:12px;">Personalize your clean, distraction-free IIT-JEE Study OS in 10 seconds.</p>
@@ -4007,10 +3982,10 @@
         </div>
         <div class="between" style="margin-bottom:4px;">
           <strong style="font-size:0.8rem;">🟩 28-Day JEE Consistency</strong>
-          <span id="jee-heatmap-stats" class="pill">0/28 Active Days</span>
+          <span id="jee-heatmap-stats" class="pill">0/28 Active</span>
         </div>
         <div id="jee-heatmap-grid" class="heatmap-grid"></div>
-        <div class="scroll-x" id="home-mood-row" style="margin-top:8px;"><button class="chip active" onclick="applyMoodPreset('focus')">🌊 Focus</button><button class="chip " onclick="applyMoodPreset('beast')">🔥 Beast</button><button class="chip " onclick="applyMoodPreset('zen')">🌿 Zen</button><button class="chip " onclick="applyMoodPreset('cozy')">☕ Cozy</button><button class="chip " onclick="applyMoodPreset('neon')">⚡ Neon</button><button class="chip " onclick="applyMoodPreset('paper')">📄 Paper</button><button class="chip " onclick="applyMoodPreset('obsidian')">🖤 Obsidian</button><button class="chip " onclick="applyMoodPreset('midnight')">🌌 Midnight</button><button class="chip " onclick="applyMoodPreset('ivory')">📜 Ivory</button></div>
+        <div class="scroll-x" id="home-mood-row" style="margin-top:8px;"></div>
       </div>
       <div id="drawer-top6-sec">
         <div class="between" style="margin:6px 0;">
@@ -5917,22 +5892,36 @@
       setTimeout(() => el.remove(), 1000);
     }
 
+    let _viewBackStack = [];       // LIFO stack of visited bottom-nav views (e.g. ['home','study'])
+    let _openModalStack = [];      // Exact LIFO open order of modal IDs
+    let _backGuardArmed = false;
+    let _lastBackExitTap = 0;
+    function ensureBackGuard() {
+      try {
+        if (!_backGuardArmed || !(history.state && history.state.jeeGuard)) {
+          if (!history.state || !history.state.jeeRoot) history.replaceState({ jeeRoot: true }, '');
+          history.pushState({ jeeGuard: true }, '');
+          _backGuardArmed = true;
+        }
+      } catch (e) {}
+    }
+
     function openModal(id) {
       const m = document.getElementById(id);
       if (!m) return;
       if (!m.classList.contains('open')) {
         m.classList.add('open');
-        try {
-          if (history.state && history.state.jeeModal) history.replaceState({ jeeModal: id }, '');
-          else history.pushState({ jeeModal: id }, '');
-        } catch (e) {}
       }
+      _openModalStack = _openModalStack.filter(x => x !== id);
+      _openModalStack.push(id);
+      ensureBackGuard();
       if (typeof LifecycleManager !== 'undefined') LifecycleManager.pauseArenaTimers();
       playSound('pop'); haptic([12]);
     }
     function closeModal(id) {
       const m = document.getElementById(id);
       if (m) m.classList.remove('open');
+      _openModalStack = _openModalStack.filter(x => x !== id);
       if (typeof LifecycleManager !== 'undefined') LifecycleManager.resumeArenaTimers();
     }
     /* =========================================================================
@@ -6098,14 +6087,75 @@
     function initBackButtonStack() {
       if (window.__jeeBackBound) return;
       window.__jeeBackBound = true;
+      // Android Chrome History Manipulation Intervention: arm guard after first user tap
+      document.addEventListener('pointerdown', () => {
+        if (!_backGuardArmed) ensureBackGuard();
+      }, { passive: true, once: false });
+      ensureBackGuard();
       window.addEventListener('popstate', () => {
+        _backGuardArmed = false;
+        // Priority 1 — Rough Overlay
+        if (document.getElementById('rough-overlay')?.classList.contains('open')) {
+          toggleRoughOverlay(false);
+          ensureBackGuard();
+          return;
+        }
+        // Priority 2 — Topmost Open Modal (LIFO)
         const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
-        if (!openModals.length) return;
-        const top = openModals.find(x => x.id === 'modal-generic') || openModals[openModals.length - 1];
-        if (top.id === 'modal-voice') endVoiceCall();
-        else if (top.id === 'modal-breath') closeBreathingModal();
-        else closeModal(top.id);
-        if (openModals.length > 1) { try { history.pushState({ jeeModal: openModals.find(x => x !== top).id }, ''); } catch (e) {} }
+        if (openModals.length) {
+          const openIds = new Set(openModals.map(x => x.id));
+          let topId = null;
+          for (let i = _openModalStack.length - 1; i >= 0; i--) {
+            if (openIds.has(_openModalStack[i])) { topId = _openModalStack[i]; break; }
+          }
+          const top = (topId && document.getElementById(topId)) || openModals[openModals.length - 1];
+          if (top.id === 'modal-pdf-omr') closePdfOmrModal();
+          else if (top.id === 'modal-desk-clock') closeDeskClock();
+          else if (top.id === 'modal-voice') endVoiceCall();
+          else if (top.id === 'modal-breath') closeBreathingModal();
+          else closeModal(top.id);
+          ensureBackGuard();
+          return;
+        }
+        // Priority 3 — Opened Studio Lab -> Lab Grid
+        if (document.getElementById('view-lab')?.classList.contains('active') && !labShowGrid) {
+          labShowGrid = true;
+          renderLabTab();
+          ensureBackGuard();
+          return;
+        }
+        // Priority 4 — Active NTA Exam -> NTA Lobby (Safe)
+        if (document.getElementById('view-arena')?.classList.contains('active') && currentArenaTab === 'nta' && !window._ntaLobbyForce && ntaState.length) {
+          if (!ntaSubmitted) {
+            saveNTAResumeSnapshot();
+            openNTALobby();
+            showToast('⏸ Exam paused & saved — tap Resume anytime');
+          } else {
+            openNTALobby();
+          }
+          ensureBackGuard();
+          return;
+        }
+        // Priority 5 — Any Non-Home Tab -> Previous Tab (or Home)
+        const curView = document.querySelector('.view.active')?.id?.replace('view-', '') || 'home';
+        if (curView !== 'home') {
+          let prev = '';
+          while (_viewBackStack.length) {
+            const cand = _viewBackStack.pop();
+            if (cand && cand !== curView) { prev = cand; break; }
+          }
+          switchView(prev || 'home', true);
+          ensureBackGuard();
+          return;
+        }
+        // Priority 6 — Already on Home (Double-Back to Exit)
+        if (Date.now() - _lastBackExitTap < 2000) {
+          try { history.back(); } catch (e) {}
+          return;
+        }
+        _lastBackExitTap = Date.now();
+        showToast('Press back again to exit ASPIRANT OS', 2000);
+        ensureBackGuard();
       });
     }
     function showGenericModal(title, html) {
@@ -6703,12 +6753,20 @@
     }
     window.addEventListener('resize', () => requestAnimationFrame(updateNavGlidePill));
 
-    function switchView(name) {
+    function switchView(name, fromBack = false) {
       const _curActive = document.getElementById('view-' + name)?.classList.contains('active');
       if (_curActive) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (name === 'lab' && !labShowGrid) { labShowGrid = true; renderLabTab(); }
         return;
+      }
+      const _prevView = document.querySelector('.view.active')?.id?.replace('view-', '') || '';
+      if (!fromBack && _prevView && _prevView !== name) {
+        if (_viewBackStack[_viewBackStack.length - 1] !== _prevView) {
+          _viewBackStack.push(_prevView);
+          if (_viewBackStack.length > 12) _viewBackStack.shift();
+        }
+        ensureBackGuard();
       }
       stopAllLabAnims();
       if (name !== 'arena') {
@@ -11036,6 +11094,7 @@
       const willOpen = open !== undefined ? open : !ov.classList.contains('open');
       ov.classList.toggle('open', willOpen);
       if (willOpen) {
+        ensureBackGuard();
         const c = document.getElementById('rough-ov-canvas');
         if (c) {
           c.width = window.innerWidth * (window.devicePixelRatio || 1);
@@ -11684,6 +11743,7 @@
     }
 
     function launchNTASession(opts = {}) {
+      ensureBackGuard();
       const mode = opts.mode || 'exam';
       const exam = opts.exam || 'jee_main';
       const count = Math.max(1, Number(opts.count || (exam === 'jee_adv' ? 18 : mode === 'practice' ? 10 : 30)));
@@ -13275,6 +13335,7 @@
       else if (tab === 'chem') chemSub = subId;
       else if (tab === 'math') mathSub = subId;
       labShowGrid = false;
+      ensureBackGuard();
       const tabs = ['physics', 'chem', 'math', 'doubt'];
       document.querySelectorAll('#view-lab .studio-seg button').forEach((b, i) => b.classList.toggle('active', tabs[i] === tab));
       const _slCard = (STUDIO_LAB_CARDS[tab] || []).find(x => x.id === subId);
@@ -26057,5 +26118,4 @@ ${cadence}`,
     else initApp();
   </script>
 
-    
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>
+    </body></html>
