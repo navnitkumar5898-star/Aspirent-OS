@@ -2430,15 +2430,9 @@
       background-image:
         radial-gradient(ellipse 85% 42% at 50% -8%, rgba(var(--accent-rgb, 99, 102, 241), 0.16), transparent 72%),
         linear-gradient(180deg, var(--bg-1, #06080E) 0%, var(--bg-2, #0c101b) 100%);
-      background-attachment: fixed;
+      background-attachment: scroll;
     }
-    body::before {
-      content: '';
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      opacity: 0.022;
-      background-image: radial-gradient(rgba(255,255,255,0.85) 0.5px, transparent 0.5px);
-      background-size: 3px 3px;
-    }
+    /* 60fps: removed full-viewport body::before grain overlay to eliminate per-frame GPU compositing */
     #main-content, #app-header, #bottom-nav { z-index: 10; }
     #app-header { z-index: 60; }
     #bottom-nav { z-index: 55; }
@@ -2473,9 +2467,10 @@
 
     /* Refined Frosted Header */
     #app-header {
-      background: rgba(8, 11, 18, 0.78) !important;
-      backdrop-filter: blur(20px) saturate(170%);
-      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      background: rgba(8, 11, 18, 0.80) !important;
+      backdrop-filter: blur(12px) saturate(145%);
+      -webkit-backdrop-filter: blur(12px) saturate(145%);
+      transform: translateZ(0);
       border-bottom: 1px solid rgba(255,255,255,0.07);
       box-shadow: 0 4px 20px -10px rgba(0,0,0,0.5);
     }
@@ -2502,9 +2497,10 @@
       height: 62px;
       padding: 4px;
       border-radius: 26px;
-      background: rgba(12, 16, 26, 0.82);
-      backdrop-filter: blur(24px) saturate(185%);
-      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      background: rgba(12, 16, 26, 0.84);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      transform: translateZ(0);
       border: 1px solid rgba(255,255,255,0.10);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 16px 38px rgba(0,0,0,0.55);
       overflow: hidden;
@@ -2620,11 +2616,12 @@
     }
     .view.active { animation: luxViewIn 240ms var(--lux-ease); }
     .modal-backdrop {
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       background: rgba(2, 6, 16, 0.62);
     }
     .modal-sheet {
+      will-change: transform, opacity;
       border-radius: 26px 26px 0 0;
       border: 1px solid rgba(255,255,255,0.10);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 -12px 44px rgba(0,0,0,0.6);
@@ -3507,8 +3504,8 @@
       padding: 8px 10px 6px;
       border-radius: 24px;
       background: rgba(16, 22, 36, 0.90);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
       border: 1px solid rgba(255,255,255,0.12);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 26px -12px rgba(0,0,0,0.65);
       display: flex;
@@ -3653,6 +3650,19 @@
     body.paper-mode .chat-hist-row { background: #fff; border-color: rgba(15,23,42,0.09); }
     .chat-hist-title { font-size: 0.85rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .chat-hist-meta { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+    /* 60fps: Zero mobile tap delay + offscreen card virtualization + layout containment */
+    button, .chip, .nav-btn, .opt-btn, .lab-launch-card, .cockpit-tile {
+      touch-action: manipulation;
+    }
+    #study-body > .card,
+    #growth-body > .card,
+    #chat-hist-list > .chat-hist-row {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 128px;
+    }
+    .lab-launch-card, .bento-tile {
+      contain: layout style;
+    }
   </style>
 </head>
 <body>
@@ -4093,7 +4103,7 @@
         <strong style="display:block; margin-bottom:8px;">👤 Student Profile (Personalize)</strong>
         <div class="grid-2" style="margin-bottom:6px;">
           <label class="muted">Your Name
-            <input id="set-user-name" type="text" placeholder="e.g., Aspirant" oninput="state.userName=this.value.trim()||'Aspirant'; saveState(); updateDashboard();">
+            <input id="set-user-name" type="text" placeholder="e.g., Aspirant" oninput="state.userName=this.value.trim()||'Aspirant'; saveStateDebounced(); updateDashboard();">
           </label>
           <label class="muted">Class / Batch
             <select id="set-user-class" onchange="state.userClass=this.value; saveState(); syncActiveClassScope();">
@@ -4104,7 +4114,7 @@
           </label>
         </div>
         <label class="muted">Target Exam
-          <input id="set-user-target" type="text" placeholder="e.g., IIT-JEE Main &amp; Advanced" oninput="state.userTarget=this.value.trim()||'IIT-JEE'; saveState();">
+          <input id="set-user-target" type="text" placeholder="e.g., IIT-JEE Main &amp; Advanced" oninput="state.userTarget=this.value.trim()||'IIT-JEE'; saveStateDebounced();">
         </label>
       </div>
 
@@ -4161,7 +4171,7 @@
             </select>
           </label>
           <label class="muted">Sound Volume (<span id="set-vol-v">86</span>%)
-            <input type="range" id="set-vol" min="0" max="100" oninput="state.volume=this.value/100; document.getElementById('set-vol-v').textContent=this.value; saveState();">
+            <input type="range" id="set-vol" min="0" max="100" oninput="state.volume=this.value/100; document.getElementById('set-vol-v').textContent=this.value; saveStateDebounced();">
           </label>
         </div>
         <div class="row" style="margin-bottom:4px;">
@@ -4207,15 +4217,15 @@
           </label>
         </div>
         <div class="row" style="flex-wrap:nowrap; gap:5px; margin-bottom:6px;">
-          <input id="vkey-sarvam" type="password" placeholder="Sarvam API key" style="min-width:0; flex:1;" oninput="state.voiceCfg=state.voiceCfg||{}; state.voiceCfg.sarvamKey=this.value.trim(); saveState(); updateVoiceProvBadge();">
+          <input id="vkey-sarvam" type="password" placeholder="Sarvam API key" style="min-width:0; flex:1;" oninput="state.voiceCfg=state.voiceCfg||{}; state.voiceCfg.sarvamKey=this.value.trim(); saveStateDebounced(); updateVoiceProvBadge();">
           <button type="button" class="btn-sm" style="flex-shrink:0;" onclick="const el=document.getElementById('vkey-sarvam'); if(el) el.type=el.type==='password'?'text':'password';" title="Show/hide key">👁</button>
         </div>
         <div class="row" style="flex-wrap:nowrap; gap:5px; margin-bottom:6px;">
-          <input id="vkey-eleven" type="password" placeholder="ElevenLabs key" style="min-width:0; flex:1;" oninput="state.voiceCfg=state.voiceCfg||{}; state.voiceCfg.elevenKey=this.value.trim(); saveState(); updateVoiceProvBadge();">
+          <input id="vkey-eleven" type="password" placeholder="ElevenLabs key" style="min-width:0; flex:1;" oninput="state.voiceCfg=state.voiceCfg||{}; state.voiceCfg.elevenKey=this.value.trim(); saveStateDebounced(); updateVoiceProvBadge();">
           <button type="button" class="btn-sm" style="flex-shrink:0;" onclick="const el=document.getElementById('vkey-eleven'); if(el) el.type=el.type==='password'?'text':'password';" title="Show/hide key">👁</button>
         </div>
         <div class="row" style="flex-wrap:nowrap; gap:5px; margin-bottom:8px;">
-          <input id="vkey-openai" type="password" placeholder="OpenAI TTS key (sk-...)" style="min-width:0; flex:1;" oninput="state.voiceCfg=state.voiceCfg||{}; state.voiceCfg.openaiKey=this.value.trim(); saveState(); updateVoiceProvBadge();">
+          <input id="vkey-openai" type="password" placeholder="OpenAI TTS key (sk-...)" style="min-width:0; flex:1;" oninput="state.voiceCfg=state.voiceCfg||{}; state.voiceCfg.openaiKey=this.value.trim(); saveStateDebounced(); updateVoiceProvBadge();">
           <button type="button" class="btn-sm" style="flex-shrink:0;" onclick="const el=document.getElementById('vkey-openai'); if(el) el.type=el.type==='password'?'text':'password';" title="Show/hide key">👁</button>
         </div>
         <div class="grid-2" style="gap:6px;">
@@ -4230,7 +4240,7 @@
           <span class="pill" id="cloud-sync-pill">Local Only</span>
         </div>
         <p class="muted" style="font-size:0.75rem; margin-bottom:6px;">Paste your own free Firebase Realtime DB JSON URL (e.g. <code>https://my-app.firebaseio.com/jeeos.json</code>). All API/voice keys are stripped automatically before upload.</p>
-        <input id="cloud-fb-url" type="text" placeholder="https://your-project.firebaseio.com/jeeos.json" style="margin-bottom:6px; font-size:0.78rem;" oninput="state.cloudSync=state.cloudSync||{}; state.cloudSync.firebaseUrl=this.value.trim(); saveState();">
+        <input id="cloud-fb-url" type="text" placeholder="https://your-project.firebaseio.com/jeeos.json" style="margin-bottom:6px; font-size:0.78rem;" oninput="state.cloudSync=state.cloudSync||{}; state.cloudSync.firebaseUrl=this.value.trim(); saveStateDebounced();">
         <div class="grid-2" style="margin-bottom:6px;">
           <button class="btn-sm btn-primary" onclick="pushToFirebaseCloud()">☁️ Push to Cloud</button>
           <button class="btn-sm" onclick="pullFromFirebaseCloud()">⬇️ Pull from Cloud</button>
@@ -6501,6 +6511,11 @@
       }
       if (raw) scheduleStateMirrorIDB(raw);
     }
+    let _saveDebounceTimer = null;
+    function saveStateDebounced(ms = 260) {
+      if (_saveDebounceTimer) clearTimeout(_saveDebounceTimer);
+      _saveDebounceTimer = setTimeout(() => { _saveDebounceTimer = null; saveState(); }, ms);
+    }
 
     /* =========================================================================
        3. HAPTICS, ZERO-LAG WEB AUDIO, TOAST, XP FLOAT & CONFIRM MODAL
@@ -6928,7 +6943,6 @@
       body.innerHTML = html;
       openModal('modal-generic');
       typesetMath(body);
-      requestAnimationFrame(() => typesetMath(body));
     }
     function askConfirm(title, msg, onYes) {
       showGenericModal(title, `
@@ -7043,7 +7057,9 @@
     }
 
     window.onKatexLoaded = () => {
-      typesetMath(document.body);
+      const activeView = document.querySelector('.view.active');
+      if (activeView) typesetMath(activeView);
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => typesetMath(m));
     };
 
     const _SAFE_HTML_TAGS = new Set([
@@ -7239,7 +7255,7 @@
       document.getElementById('m-glow-v').textContent = state.theme.glow;
       document.getElementById('m-rad-v').textContent = state.theme.radius;
       document.getElementById('m-fs-v').textContent = state.theme.fontScale;
-      saveState();
+      saveStateDebounced();
       applyThemeVars();
     }
 
@@ -7543,20 +7559,22 @@
       } else {
         LifecycleManager.resumeArenaTimers();
       }
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      updateNavGlidePill();
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       const target = document.getElementById('view-' + name);
       if (target) target.classList.add('active');
       document.body.classList.toggle('view-aanya-active', name === 'aanya');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
-      requestAnimationFrame(updateNavGlidePill);
       playLuxuryTick();
       window.scrollTo({ top: 0 });
-      if (name === 'study') renderStudyTab();
-      else if (name === 'aanya') renderAanyaChat();
-      else if (name === 'arena') renderArenaTab();
-      else if (name === 'lab') renderLabTab();
-      else if (name === 'growth') renderGrowthTab();
-      else if (name === 'home') updateDashboard();
+      requestAnimationFrame(() => {
+        if (name === 'study') renderStudyTab();
+        else if (name === 'aanya') renderAanyaChat();
+        else if (name === 'arena') renderArenaTab();
+        else if (name === 'lab') renderLabTab();
+        else if (name === 'growth') renderGrowthTab();
+        else if (name === 'home') updateDashboard();
+      });
       playSound('pop'); haptic([12]);
     }
 
@@ -8995,7 +9013,7 @@
               <span class="pill ${badgeCls}" id="api-badge-${m.id}">${badgeTxt}</span>
             </div>
             <div class="row" style="flex-wrap:nowrap; margin-bottom:6px;">
-              <input id="api-key-${m.id}" type="password" value="${escapeHTML(cfg.key)}" placeholder="${m.ph}" oninput="state.apis['${m.id}'].key=this.value.trim(); saveState();" />
+              <input id="api-key-${m.id}" type="password" value="${escapeHTML(cfg.key)}" placeholder="${m.ph}" oninput="state.apis['${m.id}'].key=this.value.trim(); saveStateDebounced();" />
               <button class="btn-sm" onclick="const el=document.getElementById('api-key-${m.id}'); el.type=el.type==='password'?'text':'password';">👁</button>
               <button class="btn-sm btn-primary" onclick="testSingleAPI('${m.id}')">⚡ Test</button>
             </div>
@@ -9858,7 +9876,7 @@
               <button type="button" onclick="pinAIReplyToCheatSheet(${idx}); closeAllBubbleMenus();">📄 Pin to A4</button>
             </div>
           </div>` : ''}
-        </div>${(idx === msgs.length - 1 && !msg.loading && msg.followups && msg.followups.length) ? `<div class="followup-row">${msg.followups.slice(0,3).map(fu => `<button type="button" class="followup-chip" onclick="sendFollowUpChip(${jsAttr(fu)})">↳ ${escapeHTML(fu)}</button>`).join('')}<button type="button" class="followup-dismiss" title="Dismiss" onclick="state.cleanChat[${idx}].followups=[]; syncActiveChatThread(); saveState(); renderAanyaChat();">×</button></div>` : ''}`;
+        </div>${(idx === msgs.length - 1 && !msg.loading && msg.followups && msg.followups.length) ? `<div class="followup-row">${msg.followups.slice(0,3).map(fu => `<button type="button" class="followup-chip" onclick="sendFollowUpChip(${jsAttr(fu)})">↳ ${escapeHTML(fu)}</button>`).join('')}<button type="button" class="followup-dismiss" title="Dismiss" onclick="state.cleanChat[${idx}].followups=[]; syncActiveChatThread(); saveState(); this.closest('.followup-row')?.remove();">×</button></div>` : ''}`;
       }).join('');
       enhanceAanyaReplyDOM(box);
       typesetMath(box);
@@ -9913,7 +9931,15 @@
         else t.dislikes = (t.dislikes || 0) + 1;
       }
       syncActiveChatThread();
-      saveState(); renderAanyaChat(); renderAITelemetryPanel();
+      saveState();
+      const row = document.querySelector(`.ai-action-row[data-act-idx="${idx}"]`);
+      if (row) {
+        const up = row.querySelector('[aria-label="Thumbs up"]');
+        const dn = row.querySelector('[aria-label="Thumbs down"]');
+        if (up) up.classList.toggle('fb-active', m.fb === 1);
+        if (dn) dn.classList.toggle('fb-active', m.fb === -1);
+      }
+      renderAITelemetryPanel();
       showToast(m.fb ? (m.fb === 1 ? 'Noted' : 'Got it, will do better') : 'Feedback cleared');
     }
     function sendFollowUpChip(text) {
@@ -13938,7 +13964,7 @@
 
     function setupHiDPICanvas(canvas, h = 230) {
       if (!canvas) return null;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       const w = Math.max(240, canvas.clientWidth || canvas.parentElement?.clientWidth || 320);
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       canvas.style.height = h + 'px';
@@ -14830,8 +14856,8 @@
       const c = document.getElementById(id);
       if (!c) return null;
       const w = Math.max(260, c.parentElement?.clientWidth || 320);
-      const dpr = window.devicePixelRatio || 1;
-      c.width = w * dpr; c.height = h * dpr;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
       c.style.width = w + 'px'; c.style.height = h + 'px';
       const ctx = c.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -27576,7 +27602,7 @@ ${cadence}`,
       updateDashboard();
       requestAnimationFrame(() => setTimeout(updateNavGlidePill, 40));
       initKeyboardFix();
-      window.addEventListener('pagehide', () => { flushStateMirrorIDB(); saveNTAResumeSnapshot(); stopAllLabAnims(); releaseAppWakeLock(); stopAmbient(); if (typeof stopCozyMixer === 'function') stopCozyMixer(); });
+      window.addEventListener('pagehide', () => { if (_saveDebounceTimer) { clearTimeout(_saveDebounceTimer); _saveDebounceTimer = null; saveState(); } flushStateMirrorIDB(); saveNTAResumeSnapshot(); stopAllLabAnims(); releaseAppWakeLock(); stopAmbient(); if (typeof stopCozyMixer === 'function') stopCozyMixer(); });
       initBackButtonStack();
       initModalSwipeClose();
       initDevLockUI();
@@ -27593,6 +27619,7 @@ ${cadence}`,
       }
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
+          if (_saveDebounceTimer) { clearTimeout(_saveDebounceTimer); _saveDebounceTimer = null; saveState(); }
           flushStateMirrorIDB(); saveNTAResumeSnapshot(); stopAllLabAnims();
           if (!pomoActive && !deskRunning) { releaseAppWakeLock(); if (typeof stopCozyMixer === 'function') stopCozyMixer(); }
           try { stopVoiceSpeak(); if (recog) recog.abort?.(); } catch (e) {}
